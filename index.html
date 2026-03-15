@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>不確定度計算機</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+
+    <main class="calculator-container">
+        <h1>不確定度計算機</h1>
+        
+        <section class="input-section">
+            <label for="dataInput">請輸入實驗數據：</label>
+            <textarea id="dataInput" rows="5" placeholder="例如：12.5, 12.7, 12.4, 12.6 或直接換行輸入"></textarea>
+            <p class="hint-text">💡 提示：請使用逗號、空格或換行來分隔每筆數字。</p>
+            <label for="dataInput">請輸入儀器最小單位：</label>
+            <input type="text" id="dataInput_unit" rows="2" placeholder="例如：0.01"></input>
+        </section>
+        
+        <button id="calcBtn" type="button">開始計算</button>
+
+        <div id="errorMsg" class="error-message" style="display: none;"></div>
+
+        <section id="results" class="results-section" style="display: none;">
+            <h2>計算結果</h2>
+            <ul class="result-list">
+                <li class="result-item">
+                    <span class="result-label">數據個數 (n)：</span>
+                    <span id="resCount" class="result-value">0</span>
+                </li>
+                <li class="result-item">
+                    <span class="result-label">平均值 (Mean)：</span>
+                    <span id="resMean" class="result-value">0</span>
+                </li>
+                <li class="result-item">
+                    <span class="result-label">樣本標準差 (SD)：</span>
+                    <span id="resSD" class="result-value">0</span>
+                </li>
+                <li class="result-item">
+                    <span class="result-label">A類不確定度 (uA)：</span>
+                    <span id="resUA" class="result-value">0</span>
+                </li>
+                <li class="result-item">
+                    <span class="result-label">B類不確定度 (uB)：</span>
+                    <span id="resUB" class="result-value">0</span>
+                </li>
+                <li class="result-item">
+                    <span class="result-label">組合不確定度 (uc)：</span>
+                    <span id="resUC" class="result-value">0</span> 
+                </li>
+                <li class="result-item">
+                    <span class="result-label">最終結果：</span>
+                    <span id="resfinal" class="result-value highlight">0 ± 0</span> 
+                </li>
+            </ul>
+            <button type="button" id="calc-again">重新輸入</button>
+        </section>
+    </main>
+        <script src="script.js"></script>
+    </body>
+</html>
